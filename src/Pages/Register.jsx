@@ -2,6 +2,10 @@ import React from "react";
 import { NavLink } from "react-router";
 
 const Register = () => {
+  const handleRegister = (e) => {
+    e.preventDefault();
+    console.log(e.target);
+  };
   return (
     <div>
       <div className="flex justify-center items-center min-h-screen">
@@ -9,17 +13,28 @@ const Register = () => {
           <h1 className="font-bold text-xl  text-center mt-7">
             Login your account
           </h1>
-          <div className="card-body">
+          <form onSubmit={handleRegister} className="card-body">
             <fieldset className="fieldset  ">
               <label className="label">Your Name</label>
-              <input type="text" className="input w-full " placeholder="Name" />
+              <input
+                name="name"
+                type="text"
+                className="input w-full "
+                placeholder="Name"
+              />
 
               <label className="label">Photo URL</label>
-              <input type="text" className="input w-full " placeholder="url" />
+              <input
+                name="url"
+                type="text"
+                className="input w-full "
+                placeholder="url"
+              />
 
               {/* email */}
               <label className="label">Email</label>
               <input
+                name="email"
                 type="email"
                 className="input w-full "
                 placeholder="Email"
@@ -28,6 +43,7 @@ const Register = () => {
               {/* password */}
               <label className="label ">Password</label>
               <input
+                name="password"
                 type="password"
                 className="input w-full "
                 placeholder="Password"
@@ -35,7 +51,9 @@ const Register = () => {
               <div>
                 <a className="link link-hover">Forgot password?</a>
               </div>
-              <button className="btn btn-neutral mt-4">Login</button>
+              <button type="submit" className="btn btn-neutral mt-4">
+                Login
+              </button>
               <p className="font-semibold text-center mt-3">
                 Already Have an account ?{" "}
                 <NavLink className={"text-secondary"} to={"/auth/login"}>
@@ -43,7 +61,7 @@ const Register = () => {
                 </NavLink>
               </p>
             </fieldset>
-          </div>
+          </form>
         </div>
       </div>
     </div>
